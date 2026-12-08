@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Yuhao Jing’s personal notes on what happens when a browser loads a page.">
+<title>Network notebook · Yuhao Jing</title>
+<style>
+:root{color-scheme:light;--ink:#172f35;--teal:#09695f;--paper:#faf9f4;--rule:#bdc9be}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}main,header,footer{max-width:1040px;margin:auto;padding-inline:5%}
+header{display:flex;justify-content:space-between;gap:1.2rem;align-items:center;padding-block:1.1rem;border-bottom:1px solid var(--rule)}header a,footer a{color:var(--teal);text-underline-offset:.22em}header strong{letter-spacing:.01em}
+.intro{display:grid;grid-template-columns:1.4fr 1fr;gap:6%;align-items:center;padding-block:clamp(2rem,7vw,5.3rem)}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.02;margin:0}h1{font-size:clamp(3.5rem,8vw,6.2rem);letter-spacing:-.055em}h2{font-size:2.15rem}
+.kicker{font:600 .8rem/1.3 ui-monospace,monospace;letter-spacing:.08em;color:var(--teal);margin:0 0 1.25rem}.lead{max-width:34em;margin:1.5rem 0 0}
+figure{margin:0;padding:1.7rem 1.5rem;border:1px solid var(--rule);background:#eff3e9}.hop{display:flex;justify-content:space-between;align-items:center;gap:.5em;font:600 .88rem/1.3 ui-monospace,monospace}.line{flex:1;border-top:2px dotted #4e736d}.arrow{text-align:center;color:var(--teal);font-weight:700;line-height:1.25}figure figcaption{font-size:.83rem;margin-top:1.4rem;border-top:1px solid var(--rule);padding-top:.65rem}
+#notes{padding-block:2rem;border-top:1px solid var(--rule)}.entries{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem 2.6rem;margin-block:1.5rem}.entries article{border-top:1px solid var(--rule);padding-top:1rem}.entries h3{font-size:1.07rem;margin:0}.entries p{margin:.45rem 0}.entries b{font:600 .85rem ui-monospace,monospace;color:var(--teal);display:block;margin-bottom:.45rem}footer{border-top:1px solid var(--rule);padding-block:1rem 2.5rem;display:flex;justify-content:space-between}
+@media(max-width:680px){.intro,.entries{grid-template-columns:1fr}.intro{gap:2rem}header{font-size:.9rem}figure{max-width:28rem}}
+</style>
+</head>
+<body><header id="top"><strong>Yuhao Jing</strong><a href="#notes">Reading the trace ↓</a></header>
+<main><div class="intro"><div><p class="kicker">CSI205TC / PERSONAL LAB NOTES</p><h1>Network<br>notebook.</h1>
+<p class="lead">I study networking and distributed computing. This page is my starting point for a question I can test from a laptop: what has to happen before a browser can display these words?</p></div>
+<figure aria-label="A simplified sequence for a new HTTPS connection over TCP"><div class="hop">Browser<span class="line"></span>Resolver</div><p class="arrow">↓</p><div class="hop">TCP client<span class="line"></span>Pages edge</div><p class="arrow">↓</p><div class="hop">TLS session<span class="line"></span>HTTP response</div><figcaption>A fresh HTTPS visit over TCP, with DNS resolution shown first.</figcaption></figure></div>
+<section id="notes"><h2>Reading the trace</h2><div class="entries">
+<article><b>DNS</b><h3>Which address?</h3><p>A name can resolve to several addresses. I compare the DNS answer with the destination of the connection to see which one the client used.</p></article>
+<article><b>ICMP</b><h3>How far in time?</h3><p>Ping measures the round trip of an echo request. A router can forward traffic while declining to answer a probe.</p></article>
+<article><b>TCP + TLS</b><h3>How does a session begin?</h3><p>For a fresh connection over TCP, sequence and acknowledgement numbers establish the byte stream. TLS then negotiates protection for the HTTP exchange.</p></article>
+<article><b>HTTPS</b><h3>What reached the browser?</h3><p>The status code comes from the HTTP client. An encrypted capture still reveals peer addresses, packet sizes and timing.</p></article>
+</div></section></main><footer><span>Yuhao Jing · Networking notebook</span><a href="#top">Back to top ↑</a></footer></body></html>
