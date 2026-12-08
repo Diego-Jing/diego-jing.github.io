@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A CSI205TC student's notes on video transport, word counting and gesture recognition.">
+  <title>My networking notebook · CSI205TC</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="signal" aria-hidden="true"><i></i><i></i><i></i></span> Field notes</a>
+    <nav aria-label="Main"><a href="#transport">Transport</a><a href="#coursework">Coursework</a></nav>
+  </header>
+  <main id="top">
+    <section class="intro">
+      <p class="kicker">CSI205TC / Networking and Distributed Computing</p>
+      <h1>My networking<br><em>notebook.</em></h1>
+      <p>I’m studying how computers move data and share work. These are my notes on sending video frames, counting words across files and recognising hand gestures.</p>
+    </section>
+    <section class="transport" id="transport">
+      <div class="transport-heading"><h2>A frame in transit</h2><span>Transport sketch</span></div>
+      <div class="tabs" role="group" aria-label="Choose a transport protocol">
+        <button type="button" aria-pressed="true" data-mode="tcp">TCP</button>
+        <button type="button" aria-pressed="false" data-mode="udp">UDP</button>
+      </div>
+      <div id="readout" aria-live="polite" aria-atomic="true">
+        <div class="path"><strong>Sender</strong><div class="track"><span id="unit">byte stream</span></div><strong>Receiver</strong></div>
+        <p id="explanation">TCP delivers an ordered byte stream. My receiver needs a frame length to find where one video frame ends and the next begins.</p>
+      </div>
+    </section>
+    <section id="coursework" class="projects">
+      <h2>From my coursework</h2>
+      <article><h3>Socket video</h3><p>I compare two ways of sending the same frames and inspect how each protocol appears in a packet trace.</p></article>
+      <article><h3>Counting at scale</h3><p>A small Python word counter helps me follow a word from a single map output to the grouped values at a reducer.</p></article>
+      <article><h3>Gesture recognition</h3><p>I use held-out gesture recordings to examine which labels a Spark classifier confuses.</p></article>
+    </section>
+  </main>
+  <footer>CSI205TC <span>Student field notes</span></footer>
+  <script src="./notebook.js"></script>
+</body>
+</html>
