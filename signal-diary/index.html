@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Diary | Yuhao Jing</title>
+<style>
+:root {
+  color-scheme:light;
+  --paper:#f6f3ea;
+  --ink:#172f31;
+  --line:#a5b5aa;
+  --rust:#a55331;
+  --dark:#153a3d
+}
+
+* {
+  box-sizing:border-box
+}
+
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:16px/1.5 system-ui,sans-serif
+}
+
+main,header,footer {
+  width:min(960px,90%);
+  margin:auto
+}
+
+header {
+  padding:21px 0;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between
+}
+
+header strong {
+  font:600 1.2rem Georgia,serif
+}
+
+a {
+  color:inherit;
+  text-underline-offset:4px
+}
+
+article {
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:50px;
+  align-items:center;
+  padding:55px 0
+}
+
+h1,h2,p {
+  margin:0
+}
+
+h1,h2 {
+  font-family:Georgia,serif;
+  font-weight:500
+}
+
+h1 {
+  font-size:clamp(3.3rem,7.2vw,6.3rem);
+  line-height:.92;
+  letter-spacing:-.055em;
+  margin:.22em 0
+}
+
+h2 {
+  font-size:1.7rem
+}
+
+p {
+  margin:.8em 0
+}
+
+.byline,dt,.phase {
+  font:600 .79rem/1.4 ui-monospace,Consolas,monospace;
+  letter-spacing:.04em
+}
+
+.panel {
+  background:var(--dark);
+  color:#fffaf0;
+  padding:28px;
+  border-radius:4px
+}
+
+.panel output {
+  font:500 3.1rem/1.1 Georgia,serif;
+  color:#ffdfaa
+}
+
+.panel label {
+  display:flex;
+  justify-content:space-between;
+  margin:21px 0 3px
+}
+
+.panel input {
+  width:100%;
+  accent-color:#e3ad76
+}
+
+.stages {
+  display:flex;
+  gap:3px;
+  margin:20px 0 8px
+}
+
+.stages span {
+  flex:1;
+  background:#b1cec1;
+  padding:11px 3px;
+  text-align:center;
+  color:#163334
+}
+
+.stages span:nth-child(2) {
+  background:#e6ba86
+}
+
+.stages span:nth-child(3) {
+  background:#fbddae
+}
+
+.panel small {
+  color:#e5ede8
+}
+
+.notes {
+  border-top:1px solid var(--line);
+  padding:25px 0
+}
+
+.notes dl {
+  display:grid;
+  grid-template-columns:90px 1fr;
+  gap:11px 12px;
+  margin:14px 0
+}
+
+.notes dt {
+  color:var(--rust)
+}
+
+.notes dd {
+  margin:0
+}
+
+footer {
+  border-top:1px solid var(--line);
+  padding:16px 0;
+  color:#445b55;
+  font-size:.85rem
+}
+
+@media(max-width:700px) {
+  article {
+  grid-template-columns:1fr;
+  gap:18px;
+  padding:27px 0
+}
+
+.panel {
+  padding:20px
+}
+
+.notes dl {
+  grid-template-columns:65px 1fr
+}
+
+
+}
+</style>
+</head>
+<body>
+<header>
+<strong>Signal Diary</strong>
+<a href="#field-notes">Field notes</a>
+</header>
+<main>
+<article>
+<div>
+<p class="byline">YUHAO JING / CSI205TC</p>
+<h1>One web<br>request.</h1>
+<p>I study networking and distributed computing. This notebook follows a question from my lab: why can a tiny webpage take several round trips to open?</p>
+</div>
+<section class="panel" aria-labelledby="model">
+<h2 id="model">Round-trip notebook</h2>
+<p>Model a fresh TCP connection, a full TLS 1.3 handshake and the first HTTP response byte.</p>
+<label for="rtt">Round-trip time <b id="rtt-text">80 ms</b>
+</label>
+<input id="rtt" type="range" min="10" max="300" step="10" value="80">
+<div class="stages" aria-label="Three round trips">
+<span class="phase">TCP</span>
+<span class="phase">TLS</span>
+<span class="phase">HTTP</span>
+</div>
+<small>Idealised time to first byte</small>
+<br>
+<output id="estimate" for="rtt" aria-live="polite">240 ms</output>
+</section>
+</article>
+<section class="notes" id="field-notes">
+<h2>Field notes</h2>
+<dl>
+<dt>ASSUME</dt>
+<dd>The address is known, each exchange takes one RTT, and processing and transmission time are negligible.</dd>
+<dt>OBSERVE</dt>
+<dd>Ping measures the echo round trip. A capture shows the TCP and TLS exchanges. The HTTP status is visible at the client after decryption.</dd>
+<dt>COMPARE</dt>
+<dd>Reusing an open connection skips the two setup exchanges. Loss, server work and an uncached DNS lookup can add time.</dd>
+</dl>
+</section>
+</main>
+<footer>Yuhao Jing · Networking and Distributed Computing</footer>
+<script>
+const rtt = document.getElementById('rtt');
+function updateEstimate() {
+  const milliseconds = Number(rtt.value);
+  document.getElementById('rtt-text').textContent = milliseconds + ' ms';
+  document.getElementById('estimate').textContent = (3 * milliseconds) + ' ms';
+}
+rtt.addEventListener('input', updateEstimate);
+updateEstimate();
+</script>
+</body>
+</html>
